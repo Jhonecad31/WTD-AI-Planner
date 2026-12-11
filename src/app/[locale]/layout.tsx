@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Clarity } from "@/components/analytics/clarity";
+import { TagManager } from "@/components/analytics/tag-manager";
 import { routing } from "@/i18n/routing";
 import "@/styles/globals.css";
 
@@ -32,13 +33,18 @@ export default async function RootLayout({ children }: LayoutProps<"/[locale]">)
   if (!hasLocale(routing.locales, locale)) notFound();
 
   return (
-    <html lang={locale} className={`${nunito.variable} h-full antialiased`}>
-      <head>
-        <Clarity />
-      </head>
-      <body className="min-h-full flex flex-col">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
-      </body>
-    </html>
-  );
+  <html lang={locale} className={`${nunito.variable} h-full antialiased`}>
+    <head>
+      <Clarity />
+    </head>
+
+    <TagManager />
+
+    <body className="min-h-full flex flex-col">
+      <NextIntlClientProvider>
+        {children}
+      </NextIntlClientProvider>
+    </body>
+  </html>
+);
 }
